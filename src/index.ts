@@ -155,20 +155,20 @@ export class Disclosure {
     details && this.#toggle(details, !details.open);
   };
 
-  #toggle(details: HTMLDetailsElement, isOpen: boolean): void {
-    if (details.open === isOpen) {
+  #toggle(details: HTMLDetailsElement, shouldOpen: boolean): void {
+    if (details.open === shouldOpen) {
       return;
     }
 
     if (
-      !isOpen &&
+      !shouldOpen &&
       !this.#settings.collapsible &&
       this.#detailsElements.filter((d) => d.open).length <= 1
     ) {
       return;
     }
 
-    details.open = isOpen;
+    details.open = shouldOpen;
   }
 
   #createBinding(details: HTMLDetailsElement, summary: HTMLElement, content: HTMLElement): Binding {
