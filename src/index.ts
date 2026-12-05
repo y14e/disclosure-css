@@ -66,10 +66,7 @@ export class Disclosure {
       }
 
       const binding = this.#createBinding(details, summary, content);
-
-      for (const element of [details, summary, content]) {
-        this.#bindings.set(element, binding);
-      }
+      [details, summary, content].map((e) => this.#bindings.set(e, binding));
     });
 
     this.#initialize();
