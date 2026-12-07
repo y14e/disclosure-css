@@ -66,7 +66,10 @@ export class Disclosure {
       }
 
       const binding = this.#createBinding(details, summary, content);
-      [details, summary, content].map((e) => this.#bindings.set(e, binding));
+
+      for (const element of [details, summary, content]) {
+        this.#bindings.set(element, binding);
+      }
     });
 
     this.#initialize();
@@ -160,7 +163,7 @@ export class Disclosure {
     if (
       !shouldOpen &&
       !this.#settings.collapsible &&
-      this.#detailsElements.filter((d) => d.open).length <= 1
+      this.#detailsElements.filter((v) => v.open).length <= 1
     ) {
       return;
     }
