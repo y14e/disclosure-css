@@ -126,7 +126,6 @@ export class Disclosure {
     for (const summary of this.#summaryElements) {
       if (!this.#isFocusable(summary)) {
         summary.setAttribute('aria-disabled', 'true');
-        summary.setAttribute('tabindex', '-1');
         summary.style.setProperty('pointer-events', 'none');
       }
 
