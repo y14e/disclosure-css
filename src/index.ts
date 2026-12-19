@@ -65,7 +65,7 @@ export class Disclosure {
         return;
       }
 
-      const binding = this.#createBinding(details, summary, content);
+      const binding = { content, details, summary };
 
       for (const element of [details, summary, content]) {
         this.#bindings.set(element, binding);
@@ -119,16 +119,12 @@ export class Disclosure {
   }
 
   #initialize(): void {
-    saveAttributes(this.#summaryElements, ['aria-disabled', 'style', 'tabindex']);
+    saveAttributes(this.#summaryElements, 'aria-disabled');
     this.#controller = new AbortController();
     const { signal } = this.#controller;
 
     for (const summary of this.#summaryElements) {
-      if (!this.#isFocusable(summary)) {
-        summary.setAttribute('aria-disabled', 'true');
-        summary.style.setProperty('pointer-events', 'none');
-      }
-
+      summary.tabIndex < 0 && summary.setAttribute('aria-disabled', 'true');
       summary.addEventListener('click', this.#onSummaryClick, { signal });
     }
 
@@ -168,14 +164,6 @@ export class Disclosure {
     }
 
     details.open = shouldOpen;
-  }
-
-  #createBinding(details: HTMLDetailsElement, summary: HTMLElement, content: HTMLElement): Binding {
-    return { content, details, summary };
-  }
-
-  #isFocusable(element: HTMLElement): boolean {
-    return element.tabIndex >= 0;
   }
 
   #isValidDetails(details: HTMLDetailsElement): boolean {
