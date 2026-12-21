@@ -124,7 +124,10 @@ export class Disclosure {
     const { signal } = this.#controller;
 
     for (const summary of this.#summaryElements) {
-      summary.tabIndex < 0 && summary.setAttribute('aria-disabled', 'true');
+      if (summary.tabIndex < 0) {
+        summary.ariaDisabled = 'true';
+      }
+
       summary.addEventListener('click', this.#onSummaryClick, { signal });
     }
 
