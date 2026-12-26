@@ -1,5 +1,4 @@
 import { restoreAttributes, saveAttributes } from '@y14e/attribute-utils';
-import { createRovingTabIndex } from '@y14e/roving-tabindex';
 import { defaults } from './defaults';
 import { resolveOptions } from './options';
 import type { Binding, DisclosureOptions as Options } from './types';
@@ -14,7 +13,6 @@ export class Disclosure {
   #contentElements!: HTMLElement[];
   #bindings = new WeakMap<HTMLElement, Binding>();
   #controller: AbortController | null = null;
-  #cleanupRovingTabIndex: (() => void) | null = null;
   #isDestroyed = false;
 
   constructor(element: HTMLElement, options: Partial<Options> = {}) {
@@ -96,8 +94,6 @@ export class Disclosure {
     this.#isDestroyed = true;
     this.#controller?.abort();
     this.#controller = null;
-    this.#cleanupRovingTabIndex?.();
-    this.#cleanupRovingTabIndex = null;
     this.#detailsElements.length = 0;
     restoreAttributes(this.#summaryElements);
     this.#summaryElements.length = 0;
@@ -127,13 +123,6 @@ export class Disclosure {
       summary.tabIndex < 0 && summary.setAttribute('aria-disabled', 'true');
       summary.addEventListener('click', this.#onSummaryClick, { signal });
     }
-
-    this.#cleanupRovingTabIndex = createRovingTabIndex(this.#element, {
-      direction: 'vertical',
-      navigationOnly: true,
-      selector: 'summary:not(:scope summary + * *)',
-      wrap: true,
-    });
 
     this.#element.setAttribute('data-disclosure-initialized', '');
   }
